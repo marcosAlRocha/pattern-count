@@ -4,8 +4,9 @@ Aplicativo Flutter (Android e iOS) que **conta padrões repetidos em uma imagem*
 Você escolhe uma foto, marca um exemplo do padrão e o app encontra os outros
 iguais. Tudo roda no próprio aparelho, sem servidor e sem enviar imagens.
 
-> Estado: prova de conceito. Testado em Android; o iOS está configurado, mas
-> ainda não foi compilado (exige um Mac).
+> Estado: **projeto concluído** como prova de conceito (decisão de 29/10/2026,
+> veja [Encerramento do projeto](#encerramento-do-projeto)). Testado em Android;
+> o iOS está configurado, mas nunca foi compilado (exige um Mac).
 
 ## Exemplos de uso
 
@@ -58,6 +59,25 @@ não depende do tamanho do aparelho nem do zoom.
 - Se isso for um problema nos testes reais, a próxima etapa prevista é um modelo
   TensorFlow Lite que compare características em vez de pixels.
 - O histórico de contagens (SQLite) ainda não foi implementado.
+
+## Encerramento do projeto
+
+**Decisão (29/10/2026):** o projeto foi dado como concluído na fase de prova de
+conceito. Os testes com fotos reais no aparelho (Redmi Note 13 Pro 5G, Android 16)
+tiveram impressões positivas e satisfatórias, e o *template matching* multiescala
+atendeu ao objetivo da prova de conceito.
+
+**Onde paramos, se voltarmos a ele:**
+
+- **Ajuste conhecido, não feito:** o resultado melhoraria com tratamento da
+  **perspectiva** da imagem (padrões distantes aparecem menores e deformados, e
+  a busca só varia a escala, não a deformação). É o primeiro ponto a atacar.
+- **Não implementado:** histórico de contagens em SQLite (previsto na arquitetura).
+- **Não implementado:** modelo TensorFlow Lite para casos como objetos
+  sobrepostos; só vale avaliar se o template matching não bastar.
+- **Não validado:** build e execução no iOS (exige um Mac).
+- **Pendente:** instalar o Visual Studio com C++ permitiria rodar `flutter test`
+  e medir cobertura no computador; hoje os testes rodam só no aparelho.
 
 ## Requisitos
 
